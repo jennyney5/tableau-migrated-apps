@@ -1,0 +1,4 @@
+/// Retained original Crunchbase facts and source-fitted Holt forecasts; bounded migration acceptance maintained separately.
+database
+	compatibilityLevel: 1702
+

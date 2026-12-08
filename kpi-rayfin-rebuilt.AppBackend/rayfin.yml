@@ -1,0 +1,38 @@
+services:
+  auth:
+    expiryInMinutes: 60
+    password:
+      enabled: false
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    allowedRedirectUris:
+    - http://localhost:5173
+    - http://127.0.0.1:5173
+    - https://silky-quay-e50ea23e50-westus.webapp.fabricapps.net
+    enabled: true
+  data:
+    dialect: ''
+    allowIntrospection: false
+    enabled: false
+  storage:
+    enabled: false
+  staticHosting:
+    indexDocument: index.html
+    anonymousAccess: false
+    embedded:
+      only: false
+    enabled: true
+  functions:
+    enabled: false
+connectors:
+  kpi:
+    connector: fabric-semanticmodel
+    version: 1
+    operations:
+    - name: executeQuery
+    auth:
+      type: delegated
+    config:
+      workspaceId: 0d050f93-474b-4f82-a86d-64eb9ea2ecc8
+      itemId: d8976e5b-d06b-44cd-b2d0-32b91d4e0b8a

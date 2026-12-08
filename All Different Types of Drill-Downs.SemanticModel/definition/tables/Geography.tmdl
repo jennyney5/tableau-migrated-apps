@@ -1,0 +1,45 @@
+/// Disconnected multilevel geographic lookup utility: exact Tableau-exported state/city coordinate values. Business counts are calculated against Orders using explicit country/state/city keys; no geocoder guesses or physical fact joins.
+table Geography
+	lineageTag: 2488bea5-71d5-4a4e-80a6-b8386fce514d
+
+	column Country/Region
+		dataType: string
+		lineageTag: 73f6c278-36e9-418b-ac2c-b6c45c48f990
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country
+
+	column State/Province
+		dataType: string
+		lineageTag: 301687c9-fdff-4836-adfe-55fc2b94d893
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+	column City
+		dataType: string
+		lineageTag: fc9e688a-6b46-44db-904f-8c9c09edfff9
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+	column Latitude
+		dataType: double
+		lineageTag: 993d87e6-b1f6-401c-8197-9ef72b64ec89
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column Longitude
+		dataType: double
+		lineageTag: 1b6032d0-a48c-4766-b6a5-56d3ddc32e62
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	partition Geography = entity
+		mode: directLake
+		source
+			entityName: geography
+			expressionSource: 'Direct Lake - Drill-Downs'
+

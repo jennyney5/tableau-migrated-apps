@@ -1,0 +1,4 @@
+relationship 'Orders - Calendar'
+	fromColumn: Orders.'Order Date'
+	toColumn: Calendar.Date
+

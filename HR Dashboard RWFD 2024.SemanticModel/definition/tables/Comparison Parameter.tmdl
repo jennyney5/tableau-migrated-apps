@@ -1,0 +1,13 @@
+table 'Comparison Parameter'
+
+	column Value
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition 'Comparison Parameter' = entity
+		mode: directLake
+		source
+			entityName: comparison_parameter
+			expressionSource: OneLake
+

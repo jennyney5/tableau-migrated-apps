@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "tableau-drill-downs"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "da77a3c2-7964-94a6-47d3-e8aae5c8f86e"
+  }
+}

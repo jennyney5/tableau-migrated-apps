@@ -1,0 +1,27 @@
+/// Complete daily date dimension covering the source order-date years 2021 through 2024.
+table Calendar
+	lineageTag: 583f931c-19bb-4531-9d11-99bbd9573172
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isUnique
+		isKey
+		isNullable: false
+		formatString: yyyy-MM-dd
+		lineageTag: 6423e5d2-cfa4-4333-a63f-5b15d0916f5f
+		sourceColumn: date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 995aa929-b6c0-4098-912d-f005bfd75a04
+		summarizeBy: none
+		sourceColumn: year
+
+	partition calendar = entity
+		mode: directLake
+		source
+			entityName: calendar
+			expressionSource: 'DirectLake - LOD One'
+

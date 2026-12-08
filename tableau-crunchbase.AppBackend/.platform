@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "tableau-crunchbase"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "55db8755-cc9b-aa6f-436b-89c78c0b2610"
+  }
+}

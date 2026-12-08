@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "Mastering Tableau 8 - LOD 1"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7d28aca2-422c-8050-4590-6877da9309c4"
+  }
+}

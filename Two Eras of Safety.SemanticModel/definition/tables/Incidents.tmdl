@@ -1,0 +1,46 @@
+table Incidents
+
+	measure Strikes = COUNTA('Incidents'[Species Key])
+		formatString: #,##0
+
+	measure 'Damaging Strikes' = SUM('Incidents'[High Damage Flag])
+		formatString: #,##0
+
+	measure 'Selected Strikes' = IF(SELECTEDVALUE('Spike Mode'[Mode], "Strikes") = "Damaging Strikes", [Damaging Strikes], [Strikes])
+		formatString: #,##0
+
+	column Date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: date
+
+	column 'Airport Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: airport
+
+	column 'Species Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: species
+
+	column 'Damage Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: damagegroup
+
+	column 'High Damage Flag'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: highdamagebinary
+
+	partition Incidents = entity
+		mode: directLake
+		source
+			entityName: incidents
+			expressionSource: OneLake
+

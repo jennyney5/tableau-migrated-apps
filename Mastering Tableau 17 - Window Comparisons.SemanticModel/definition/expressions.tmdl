@@ -1,0 +1,4 @@
+/// Independently verified immutable Tableau 17 facts and calendar in the approved isolated lakehouse.
+expression 'DirectLake - Window Comparisons' = let Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/0d050f93-474b-4f82-a86d-64eb9ea2ecc8/aef5d58a-fad2-4524-96e7-4c0e9df9225d", [HierarchicalNavigation=true]) in Source
+	lineageTag: e49aa336-be35-41ac-9431-b5d1cbd00af9
+

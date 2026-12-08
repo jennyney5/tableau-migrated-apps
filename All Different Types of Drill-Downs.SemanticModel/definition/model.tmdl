@@ -1,0 +1,17 @@
+model 'All Different Types of Drill-Downs'
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	directLakeBehavior: directLakeOnly
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["MCP-PBIModeling"]
+
+ref table Orders
+ref table 'Social Posts'
+ref table Calendar
+ref table Geography
+

@@ -1,0 +1,13 @@
+table 'Spike Mode'
+
+	column Mode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: mode
+
+	partition 'Spike Mode' = entity
+		mode: directLake
+		source
+			entityName: spike_mode
+			expressionSource: OneLake
+

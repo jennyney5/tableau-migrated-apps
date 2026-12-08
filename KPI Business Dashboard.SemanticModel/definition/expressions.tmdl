@@ -1,0 +1,4 @@
+/// Verified KPI lakehouse; filtered Orders are derived from immutable packaged Hyper data.
+expression 'KPI OneLake' = let Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/0d050f93-474b-4f82-a86d-64eb9ea2ecc8/cda3c722-e025-4c31-9134-35e844d47f90", [HierarchicalNavigation=true]) in Source
+	lineageTag: 13108c67-c096-4832-9b86-b4e0bb757e5d
+

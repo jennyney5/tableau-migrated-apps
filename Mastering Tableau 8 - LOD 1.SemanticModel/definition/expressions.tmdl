@@ -1,0 +1,8 @@
+/// Verified isolated LodOneSource lakehouse; original source doubles preserved, no SQL fallback source.
+expression 'DirectLake - LOD One' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/0d050f93-474b-4f82-a86d-64eb9ea2ecc8/f0c23bb5-4f9c-405d-b1b3-c241086e432f", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 61bb1843-2566-4fea-8d9b-e5919c64ace3
+

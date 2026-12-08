@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "All Different Types of Drill-Downs"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f876c856-dfba-8e4a-41c5-ae5af2002a51"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "HR Dashboard RWFD 2024"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1ffc4358-5f3e-a659-423b-2a2bf01ac31b"
+  }
+}

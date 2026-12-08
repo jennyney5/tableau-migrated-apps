@@ -1,0 +1,4 @@
+relationship 'Clearance Date'
+	fromColumn: Incidents.'Clearance Day'
+	toColumn: Calendar.Date
+

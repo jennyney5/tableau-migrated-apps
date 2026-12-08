@@ -1,0 +1,16 @@
+/// Original retained Crunchbase snapshot. Source-native case-insensitive region groups. Captured fitted forecast recomputes from facts; source/model changes require renewed validation.
+model 'Performance Optimization with Crunchbase Data'
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["MCP-PBIModeling"]
+
+ref table Funding
+ref table Regions
+ref table Calendar
+

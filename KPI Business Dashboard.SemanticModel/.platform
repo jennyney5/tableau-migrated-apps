@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "KPI Business Dashboard",
+    "description": "Rebuilt from the reviewed original Tableau snapshot; live data and independent visual/calculation validation tracked separately."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1d4e0b8a-32b9-b2d0-44cd-d06bd8976e5b"
+  }
+}

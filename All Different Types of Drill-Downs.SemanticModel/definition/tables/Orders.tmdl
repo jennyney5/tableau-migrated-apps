@@ -1,0 +1,178 @@
+/// Every original Superstore order-line row, including repeated order IDs. DOUBLE fields deliberately retain source binary64. No physical join to the nonunique Returns table.
+table Orders
+	lineageTag: 62e6414c-91dc-4e49-a8b1-a46290c75928
+
+	/// Source SUM(Sales), preserving the original binary64 values and query-specific mark grain.
+	measure 'Sales Amount' = SUM('Orders'[Sales])
+		formatString: #,##0.00
+		lineageTag: e50c6d0c-d33e-4287-b998-ce475f99f93f
+
+	/// Source SUM(Profit), without quantization.
+	measure 'Profit Amount' = SUM('Orders'[Profit])
+		formatString: #,##0.00
+		lineageTag: 3f7b0db2-6c4b-499f-b3bb-ad7efa1b5d0a
+
+	/// Source SUM(Quantity).
+	measure 'Quantity Total' = SUM('Orders'[Quantity])
+		formatString: #,##0
+		lineageTag: 0fc4d800-7846-4bcb-9484-500c10f40547
+
+	/// Source COUNTD(Order ID) within each customer mark; not line count.
+	measure 'Order Count' = DISTINCTCOUNTNOBLANK('Orders'[Order ID])
+		formatString: #,##0
+		lineageTag: d43ba12e-7cfb-40bb-9d4a-3ef54beeb95a
+
+	/// Source COUNTD(Customer Name) within each exact geographic mark.
+	measure 'Customer Count' = DISTINCTCOUNTNOBLANK('Orders'[Customer Name])
+		formatString: #,##0
+		lineageTag: b318cd41-c117-470d-a62a-e2e2ede28672
+
+	/// Viz-in-tooltip percent-of-total over Category, retaining the hovered month filter.
+	measure 'Category Sales Share' = DIVIDE([Sales Amount], CALCULATE([Sales Amount], REMOVEFILTERS('Orders'[Category])))
+		formatString: 0.0%
+		lineageTag: b2f74cce-8224-4fa3-9e56-f28cc74dfe78
+
+	/// Source MAX({ FIXED Customer Name : SUM(Sales) }); customer-table context and top-N membership are applied explicitly in the app query.
+	measure 'Customer Fixed Sales' = MAXX(VALUES('Orders'[Customer Name]), CALCULATE([Sales Amount], ALLEXCEPT('Orders', 'Orders'[Customer Name])))
+		formatString: #,##0.00
+		lineageTag: b85d9fd7-800d-44fc-8ef6-d822276dc9ef
+
+	/// Exact source COUNTD quarter/month/week branch ordering over underlying order rows. A week crossing month/quarter/year boundaries need not reset to year.
+	measure 'Date Level Trigger' =
+			VAR _Quarters = DISTINCT(SELECTCOLUMNS('Orders', "Value", QUARTER('Orders'[Order Date])))
+			VAR _Months = DISTINCT(SELECTCOLUMNS('Orders', "Value", MONTH('Orders'[Order Date])))
+			VAR _Weeks = DISTINCT(SELECTCOLUMNS('Orders', "Value", WEEKNUM('Orders'[Order Date], 1)))
+			RETURN SWITCH(TRUE(), COUNTROWS(_Quarters) > 1, "quarter", COUNTROWS(_Months) > 1, "month", COUNTROWS(_Weeks) > 1, "week", "year")
+		formatString: General
+		lineageTag: f31dbaaf-8024-4918-87ee-6012e4f1372d
+
+	column 'Order ID'
+		dataType: string
+		isHidden
+		lineageTag: 5833487a-f886-4423-8f98-6c65cd0fe658
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: f5a6644b-d7d4-4a4c-9049-e39629a96786
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column 'Ship Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 1d6457d1-d733-47c0-a463-ec8a54a5fca2
+		summarizeBy: none
+		sourceColumn: ship_date
+
+	column 'Ship Mode'
+		dataType: string
+		isHidden
+		lineageTag: 7ed0ae95-01c9-4f5d-bfff-462240297f45
+		summarizeBy: none
+		sourceColumn: ship_mode
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 50dfac52-f583-43e4-b64d-8bcd85fe9e13
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column Segment
+		dataType: string
+		isHidden
+		lineageTag: c28c5507-458f-4bf8-81fb-b48b26c7e362
+		summarizeBy: none
+		sourceColumn: segment
+
+	column Country/Region
+		dataType: string
+		lineageTag: d5bf5566-7ec6-4193-a136-b698330b4a19
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country_region
+
+	column City
+		dataType: string
+		lineageTag: 7eff39af-6e7b-4026-aa58-c21bdcb21bb2
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+	column State/Province
+		dataType: string
+		lineageTag: 3db4625b-4175-4396-a506-f3cadd23392b
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state_province
+
+	column 'Postal Code'
+		dataType: string
+		isHidden
+		lineageTag: 28d6171c-e255-43e5-8516-e3c50131bdc7
+		summarizeBy: none
+		sourceColumn: postal_code
+
+	column Region
+		dataType: string
+		isHidden
+		lineageTag: ac169493-5ba3-4148-94b7-9006491a179d
+		summarizeBy: none
+		sourceColumn: region
+
+	column Category
+		dataType: string
+		lineageTag: 7ab862fd-dc20-4987-9f8c-cd46e33c90bf
+		summarizeBy: none
+		sourceColumn: category
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 56b707ca-78c8-4803-bbe7-cc99b7294de3
+		summarizeBy: none
+		sourceColumn: sub_category
+
+	column 'Product Name'
+		dataType: string
+		isHidden
+		lineageTag: 9028d398-a056-4a08-8857-23cd0b0d2ed4
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column Sales
+		dataType: double
+		isHidden
+		lineageTag: 6ad8aeab-6eb0-4b9f-95a7-69678e2a82d5
+		summarizeBy: none
+		sourceColumn: sales
+
+	column Quantity
+		dataType: int64
+		isHidden
+		lineageTag: a222f57a-0923-4dbb-a4c0-1bbd48c4afda
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column Discount
+		dataType: double
+		isHidden
+		lineageTag: 12d28d07-925e-4c5d-a076-5ba22c6c6c73
+		summarizeBy: none
+		sourceColumn: discount
+
+	column Profit
+		dataType: double
+		isHidden
+		lineageTag: 917954fb-4294-454d-b37f-e1bcdb8f8e03
+		summarizeBy: none
+		sourceColumn: profit
+
+	partition Orders = entity
+		mode: directLake
+		source
+			entityName: orders
+			expressionSource: 'Direct Lake - Drill-Downs'
+

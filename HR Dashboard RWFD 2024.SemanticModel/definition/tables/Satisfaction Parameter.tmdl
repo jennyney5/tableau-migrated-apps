@@ -1,0 +1,13 @@
+table 'Satisfaction Parameter'
+
+	column Value
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition 'Satisfaction Parameter' = entity
+		mode: directLake
+		source
+			entityName: satisfaction_parameter
+			expressionSource: OneLake
+

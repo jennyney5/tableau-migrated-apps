@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "tableau-rayfin-field-guide"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a9d95bd9-06ed-9f7b-4a15-273269b14e26"
+  }
+}

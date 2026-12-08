@@ -1,0 +1,30 @@
+table 'Animation Phase'
+
+	column Phase
+		dataType: string
+		summarizeBy: none
+		sourceColumn: phase
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: phase_order
+
+	column Title
+		dataType: string
+		summarizeBy: none
+		sourceColumn: title
+
+	column Subtitle
+		dataType: string
+		summarizeBy: none
+		sourceColumn: subtitle
+
+	partition 'Animation Phase' = entity
+		mode: directLake
+		source
+			entityName: animation_phase
+			expressionSource: OneLake
+

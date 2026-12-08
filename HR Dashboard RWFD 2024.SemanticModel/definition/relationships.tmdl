@@ -1,0 +1,4 @@
+relationship SnapshotDate
+	fromColumn: 'Employee Months'.DATE_Start_Month
+	toColumn: Calendar.Date
+

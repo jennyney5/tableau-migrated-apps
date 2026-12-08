@@ -1,0 +1,6 @@
+expression OneLake =
+		let
+			Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/0d050f93-474b-4f82-a86d-64eb9ea2ecc8/90b6df25-b898-4fa4-8cf4-15852b7f4cc1", [HierarchicalNavigation=true])
+		in
+			Source
+

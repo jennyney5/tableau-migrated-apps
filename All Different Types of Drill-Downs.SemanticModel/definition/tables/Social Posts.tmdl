@@ -1,0 +1,187 @@
+/// All 3,132 original social extract rows. Path=0/200 scaffold copies and repeated advertising-segment post IDs are retained. The source window interaction calculation divides the two path copies by two; never deduplicate Post ID.
+table 'Social Posts'
+	lineageTag: 68d34f02-1fc2-434c-9e1d-4420b39220ca
+
+	/// Source Likes + Retweets + CEILING(Comments), over every physical social/scaffold row; not deduplicated by Post ID.
+	measure 'Post Interactions' = SUMX('Social Posts', 'Social Posts'[Likes] + 'Social Posts'[Retweets] + CEILING('Social Posts'[Comments], 1))
+		formatString: #,##0
+		lineageTag: d939fbbe-60c2-4223-8922-4d911df60748
+
+	/// Source WINDOW_SUM(SUM(Total Post Interaction))/2 across both original Path endpoints. Period, Type and Category partitions are defined by the actual query.
+	measure 'Dendrogram Interactions' = DIVIDE([Post Interactions], 2)
+		formatString: #,##0
+		lineageTag: 965ded63-b544-4d94-9941-65476650eaca
+
+	/// Level-one @Interaction/@Total Interaction; denominator spans Type while retaining the source current-year context.
+	measure 'Type Interaction Share' = DIVIDE([Dendrogram Interactions], CALCULATE([Dendrogram Interactions], REMOVEFILTERS('Social Posts'[Type])))
+		formatString: 0.0%
+		lineageTag: df7c06cc-fbd9-462e-86e5-e6ab0cc06204
+
+	/// Level-two interaction share across Category, preserving the selected Type context and period filter.
+	measure 'Category Interaction Share' = DIVIDE([Dendrogram Interactions], CALCULATE([Dendrogram Interactions], REMOVEFILTERS('Social Posts'[Category])))
+		formatString: 0.0%
+		lineageTag: a32fd2b0-edad-4cb5-91f7-ef9dd26cf1bb
+
+	/// Year of source FIXED maximum timestamp evaluated in the query's reviewed context before mark grouping.
+	measure 'Latest Social Year' = YEAR(MAX('Social Posts'[Timestamp]))
+		formatString: 0
+		lineageTag: 18d5e6b2-24d9-40af-afcc-f094c72e476e
+
+	column Username
+		dataType: string
+		isHidden
+		lineageTag: 95a3b84b-a87a-4ea1-b7ae-ddef61a86b6c
+		summarizeBy: none
+		sourceColumn: username
+
+	column Content
+		dataType: string
+		isHidden
+		lineageTag: 15856c50-2209-47b9-b60c-04f6ab68c120
+		summarizeBy: none
+		sourceColumn: content
+
+	column Timestamp
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: cb41c51c-799b-4bc8-980d-7f81c5991b13
+		summarizeBy: none
+		sourceColumn: timestamp
+
+	column Retweets
+		dataType: int64
+		isHidden
+		lineageTag: 2a09b2eb-4203-49be-90bb-70857b897400
+		summarizeBy: none
+		sourceColumn: retweets
+
+	column Likes
+		dataType: double
+		isHidden
+		lineageTag: d11cf45d-1e96-4409-9cca-b78cf36fc2ba
+		summarizeBy: none
+		sourceColumn: likes
+
+	column Comments
+		dataType: double
+		isHidden
+		lineageTag: c434112c-03ef-4acc-9e1e-0b8971291873
+		summarizeBy: none
+		sourceColumn: comments
+
+	column Type
+		dataType: string
+		lineageTag: 85bf74ea-effa-459a-9d78-fc741e217712
+		summarizeBy: none
+		sourceColumn: type
+
+	column Boosted
+		dataType: boolean
+		isHidden
+		lineageTag: 335ee376-ed07-4d34-a715-413dae2c111a
+		summarizeBy: none
+		sourceColumn: boosted
+
+	column Budget
+		dataType: double
+		isHidden
+		lineageTag: 621b23d6-4718-4716-b105-49fe908e68a5
+		summarizeBy: none
+		sourceColumn: budget
+
+	column Category
+		dataType: string
+		lineageTag: 1f889261-079f-4ba8-ac1b-6f0e4711a24d
+		summarizeBy: none
+		sourceColumn: category
+
+	column 'Post ID'
+		dataType: int64
+		isHidden
+		lineageTag: 7a74178e-e422-43ca-a4b8-80422669fd4f
+		summarizeBy: none
+		sourceColumn: post_id
+
+	column 'Ad Group'
+		dataType: string
+		isHidden
+		lineageTag: 2203eb76-fcaa-4761-b64d-06bab8053e4f
+		summarizeBy: none
+		sourceColumn: ad_group
+
+	column 'Segment Budget'
+		dataType: double
+		isHidden
+		lineageTag: 4a738457-b60e-4290-9423-30e0955f2361
+		summarizeBy: none
+		sourceColumn: segment_budget
+
+	column Segment_retweets_split
+		dataType: int64
+		isHidden
+		lineageTag: 5a6102d3-c671-4a0d-86e0-4bbbafaf0a1a
+		summarizeBy: none
+		sourceColumn: segment_retweets_split
+
+	column Segment_likes_split
+		dataType: int64
+		isHidden
+		lineageTag: 91f09916-3e53-4993-9ad1-96178c504da3
+		summarizeBy: none
+		sourceColumn: segment_likes_split
+
+	column Segment_comments_split
+		dataType: int64
+		isHidden
+		lineageTag: 652ab753-36e1-462c-a877-043004b68c7b
+		summarizeBy: none
+		sourceColumn: segment_comments_split
+
+	column Impressions
+		dataType: int64
+		isHidden
+		lineageTag: 0e82d10f-5fa9-4244-ac33-5cd9a0ee2036
+		summarizeBy: none
+		sourceColumn: impressions
+
+	column 'Cost per Impressions'
+		dataType: double
+		isHidden
+		lineageTag: 38d0457c-0891-46b1-bcfb-15a99615d9dd
+		summarizeBy: none
+		sourceColumn: cost_per_impressions
+
+	column Total_Segment_Interactions
+		dataType: int64
+		isHidden
+		lineageTag: a9f674c1-8fc3-44c5-a59e-799bc2848452
+		summarizeBy: none
+		sourceColumn: total_segment_interactions
+
+	column 'Cost per Click'
+		dataType: double
+		isHidden
+		lineageTag: 7866cb2c-635c-44c4-a3d4-9269015dc696
+		summarizeBy: none
+		sourceColumn: cost_per_click
+
+	column CPC_manual
+		dataType: double
+		isHidden
+		lineageTag: bf00ad79-251a-463a-a25a-855e9dadfb73
+		summarizeBy: none
+		sourceColumn: cpc_manual
+
+	column Path
+		dataType: int64
+		isHidden
+		lineageTag: b60d8ef2-4a9a-451d-94fb-683de802c6ba
+		summarizeBy: none
+		sourceColumn: path
+
+	partition 'Social Posts' = entity
+		mode: directLake
+		source
+			entityName: social
+			expressionSource: 'Direct Lake - Drill-Downs'
+

@@ -1,0 +1,43 @@
+table 'Animation Marks'
+
+	measure 'Circle Size' = SUM('Animation Marks'[Size])
+		formatString: #,##0
+
+	column 'Phase Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: phase
+
+	column 'Damage Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: damage
+
+	column X
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: x
+
+	column Y
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: y
+
+	column 'Year Label'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_label
+
+	column Size
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: size
+
+	partition 'Animation Marks' = entity
+		mode: directLake
+		source
+			entityName: animation_marks
+			expressionSource: OneLake
+

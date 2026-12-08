@@ -1,0 +1,13 @@
+table 'Salary Parameter'
+
+	column Value
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition 'Salary Parameter' = entity
+		mode: directLake
+		source
+			entityName: salary_parameter
+			expressionSource: OneLake
+

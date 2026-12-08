@@ -1,0 +1,4 @@
+/// Source-faithful window comparisons over weekly sales split by calendar month, retaining original Hyper doubles.
+database
+	compatibilityLevel: 1702
+

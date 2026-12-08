@@ -1,0 +1,45 @@
+/// Complete 2021-2024 calendar; separate calendar month and Sunday week start preserve split-week marks.
+table Calendar
+	lineageTag: e996a2c5-456f-4abe-953b-a34a3eb90bd1
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 21721aa1-5faf-4d10-bf6f-3d1aa7cd113b
+		sourceColumn: date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 988df27d-9ca2-4c3e-b7e6-41ea41042d69
+		summarizeBy: none
+		sourceColumn: year
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: c0236260-63c4-4b2d-9795-cc49d7298fd0
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ff4b90c-1e3d-49e9-a59a-d3e107c74f64
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a5e05deb-11f6-418a-90a9-fd0a8f990da5
+		summarizeBy: none
+		sourceColumn: week_start
+
+	partition Calendar = entity
+		mode: directLake
+		source
+			entityName: calendar
+			expressionSource: 'DirectLake - Window Comparisons'
+

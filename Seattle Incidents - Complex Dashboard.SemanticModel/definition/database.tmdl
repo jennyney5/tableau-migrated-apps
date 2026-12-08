@@ -1,0 +1,4 @@
+/// Original Seattle Tableau snapshot; complete incident grain and worksheet-specific aggregate filters. Bounded acceptance is recorded separately.
+database
+	compatibilityLevel: 1702
+

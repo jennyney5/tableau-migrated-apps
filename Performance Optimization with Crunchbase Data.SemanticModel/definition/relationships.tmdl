@@ -1,0 +1,8 @@
+relationship 'Funding Regions'
+	fromColumn: Funding.'Region Key'
+	toColumn: Regions.'Region Key'
+
+relationship 'Funding Calendar'
+	fromColumn: Funding.'Funded Date'
+	toColumn: Calendar.Date
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "tableau-window-comparisons"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c4dfa95d-f263-b859-48bb-b45a5b794bb1"
+  }
+}

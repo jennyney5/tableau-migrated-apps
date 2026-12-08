@@ -1,0 +1,183 @@
+/// One original Tableau physical incident row. All 20 source fields retained, including nulls, original timestamps and binary64 coordinates; two derived clearance calendar fields support grouping without timezone shifts.
+table Incidents
+	lineageTag: aa7eb210-1f70-4561-b606-1472e177b4c7
+
+	/// SUM of Tableau's per-physical-row constant Number of Records = 1. Duplicate records and null process times remain counted.
+	measure 'Incident Count' = COUNTROWS('Incidents')
+		formatString: #,##0
+		lineageTag: 817f4472-b0b2-4dcf-901c-95715f16c9a6
+
+	/// Unweighted average of nonblank original Process Time integers in minutes, evaluated at the full worksheet mark grain before aggregate-range filtering.
+	measure 'Average Process Time' = AVERAGE('Incidents'[Process Time])
+		formatString: #,##0.000000000
+		lineageTag: 9dced2c3-47ba-4d86-bab3-348b6eda9078
+
+	/// Fact-row-weighted average of the retained District Process Time integers, not an average of distinct district values.
+	measure 'Average District Process Time' = AVERAGE('Incidents'[District Process Time])
+		formatString: #,##0.000000000
+		lineageTag: 8eb3d25a-0cc3-49d0-9d90-08fde52180dd
+
+	/// The original map color measure is SUM of District Process Time, not its average. Retains the source's row-weighted total.
+	measure 'District Process Time Total' = SUM('Incidents'[District Process Time])
+		formatString: #,##0
+		lineageTag: e33f8aad-5c43-4c1f-8184-5e5a7382387b
+
+	column 'At Scene Time'
+		dataType: dateTime
+		isHidden
+		lineageTag: f689d6e4-6b9b-4717-bc53-fdc73cf348e8
+		summarizeBy: none
+		sourceColumn: at_scene_time
+
+	column 'District Lat'
+		dataType: double
+		isHidden
+		lineageTag: f0a2bfa2-5779-4079-bfd5-5df9b78b390d
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: district_lat
+
+	column 'District Long'
+		dataType: double
+		isHidden
+		lineageTag: 7f4f3463-3b4c-47d3-b710-ee9e29898951
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: district_long
+
+	column 'District Process Time'
+		dataType: int64
+		isHidden
+		lineageTag: 6fb27314-e9eb-4577-82a9-2e3032b36c99
+		summarizeBy: none
+		sourceColumn: district_process_time
+
+	column 'District Zone Lat'
+		dataType: double
+		isHidden
+		lineageTag: 4a7f3f0c-e6cb-4f40-b3f8-592dd722352b
+		summarizeBy: none
+		sourceColumn: district_zone_lat
+
+	column 'District Zone Long'
+		dataType: double
+		isHidden
+		lineageTag: d9b1746c-edc1-4248-a7c0-9bd1fe705da5
+		summarizeBy: none
+		sourceColumn: district_zone_long
+
+	column 'District Zone Process Time'
+		dataType: int64
+		isHidden
+		lineageTag: f163e625-740e-4cf4-99d5-468c32d1e656
+		summarizeBy: none
+		sourceColumn: district_zone_process_time
+
+	column District/Sector
+		dataType: string
+		lineageTag: b0c0f73d-c971-4f17-b731-53b0b67f4ff5
+		summarizeBy: none
+		sourceColumn: district_sector
+
+	column 'Event Clearance Date'
+		dataType: dateTime
+		isHidden
+		lineageTag: bd1e05f3-ebd8-46ca-beb2-69e46a5a7a94
+		summarizeBy: none
+		sourceColumn: event_clearance_date
+
+	column 'Event Clearance Description'
+		dataType: string
+		lineageTag: eb615b05-88b2-4a7c-820d-3ae78c749287
+		summarizeBy: none
+		sourceColumn: event_clearance_description
+
+	column 'Event Clearance Group'
+		dataType: string
+		lineageTag: a88386b8-684b-409e-a29b-5d982b6c5497
+		summarizeBy: none
+		sourceColumn: event_clearance_group
+
+	column 'Event Clearance SubGroup'
+		dataType: string
+		isHidden
+		lineageTag: 42a716c9-dd50-4bbc-92b1-dc531a5d4841
+		summarizeBy: none
+		sourceColumn: event_clearance_subgroup
+
+	column 'Hundred Block Location'
+		dataType: string
+		isHidden
+		lineageTag: a8eb6fce-f0e6-41cd-b31e-b7fb9b2ade77
+		summarizeBy: none
+		sourceColumn: hundred_block_location
+
+	column 'Initial Type Description'
+		dataType: string
+		isHidden
+		lineageTag: 30ad6cba-7ee0-4dbe-9fdc-e4a7efe5c891
+		summarizeBy: none
+		sourceColumn: initial_type_description
+
+	column 'Initial Type Group'
+		dataType: string
+		lineageTag: 3b954379-7178-45f5-9a1c-41e4a1723266
+		summarizeBy: none
+		sourceColumn: initial_type_group
+
+	column 'Initial Type Subgroup'
+		dataType: string
+		isHidden
+		lineageTag: ed2838bc-fbf4-4680-ae0a-589df427b237
+		summarizeBy: none
+		sourceColumn: initial_type_subgroup
+
+	column Latitude
+		dataType: double
+		isHidden
+		lineageTag: 45d23e0b-a567-4659-ac56-31b316331f7c
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column Longitude
+		dataType: double
+		isHidden
+		lineageTag: 6e6bb431-30d4-4c8f-9ac5-1ee28c0c934d
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	column 'Process Time'
+		dataType: int64
+		isHidden
+		lineageTag: bdda24e7-5dc0-48cb-b742-15a8c17bc96b
+		summarizeBy: none
+		sourceColumn: process_time
+
+	column Zone/Beat
+		dataType: string
+		lineageTag: add87d68-430c-46f0-b433-9e367229c554
+		summarizeBy: none
+		sourceColumn: zone_beat
+
+	column 'Clearance Day'
+		dataType: dateTime
+		isHidden
+		lineageTag: 171395c5-844e-4a3d-8345-89f046f7ff49
+		summarizeBy: none
+		sourceColumn: clearance_day
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: f2d75490-8012-4929-a1da-6e3e8cd8c7f5
+		summarizeBy: none
+		sourceColumn: clearance_hour
+
+	partition Incidents = entity
+		mode: directLake
+		source
+			entityName: incidents
+			expressionSource: 'Seattle OneLake'
+

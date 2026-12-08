@@ -1,0 +1,209 @@
+/// All 10,194 original Hyper rows, unchanged. Original floating-point numeric types are intentional. First-purchase support is materialized by Customer Name over the unfiltered snapshot, exactly as the source FIXED expression; this static source has no context-filter controls.
+table Orders
+	lineageTag: 322f8650-57ab-4a23-bc55-95031d1a98f4
+
+	/// Original double-precision SUM(Sales), without rounding or currency quantization.
+	measure 'Sales Amount' = SUM ( 'Orders'[Sales] )
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: a4a5891b-4d21-4ea6-b749-14ec55155533
+
+	/// Average physical order-row Sales within the current cohort and elapsed-day mark; the FIXED running calculation accumulates these mark averages.
+	measure 'Average Sales' = AVERAGE ( 'Orders'[Sales] )
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 078dfb96-e42c-4fbe-85af-573bc3d638cc
+
+	/// AVG({INCLUDE Customer Name: SUM(Sales)}) at source Segment grain. Equal weight per distinct customer name, not per physical order row or Customer ID.
+	measure 'Average Customer Sales' = AVERAGEX ( VALUES ( 'Orders'[Customer Name] ), CALCULATE ( [Sales Amount] ) )
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: d23a206f-f0a8-4577-abde-9fbe3418b64e
+
+	/// Source EXCLUDE Segment sum repeated at each Region-Year-Segment mark. Removes Segment only; preserves Region and Calendar year.
+	measure 'All Segments Sales' = CALCULATE ( [Sales Amount], REMOVEFILTERS ( 'Orders'[Segment] ) )
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 27dc273e-e5f8-4d25-8048-c691a7da998f
+
+	/// Source RUNNING_SUM(AVG(Sales)): accumulate nonempty elapsed-day mark averages ascending day, retaining first-purchase-year partition. Undefined grand totals are blank. Source cohort filtering is supplied by the FIXED worksheet query.
+	measure 'Running Average Sales' =
+			VAR CurrentDay = MAX ( 'Orders'[Days since First Purchase] )
+			RETURN
+			    IF (
+			        ISINSCOPE ( 'Orders'[Days since First Purchase] ),
+			        CALCULATE (
+			            SUMX ( VALUES ( 'Orders'[Days since First Purchase] ), [Average Sales] ),
+			            FILTER (
+			                ALL ( 'Orders'[Days since First Purchase] ),
+			                'Orders'[Days since First Purchase] <= CurrentDay
+			            )
+			        )
+			    )
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 305f606a-941a-4419-80db-5f802e6a0cf3
+
+	/// Auditable physical source-row count; not distinct order count.
+	measure 'Source Rows' = COUNTROWS ( 'Orders' )
+		formatString: #,0
+		lineageTag: 1777286d-b152-4717-949d-cbde8993a756
+
+	/// Number of actual source customer-name grouping keys.
+	measure 'Customer Names' = DISTINCTCOUNT ( 'Orders'[Customer Name] )
+		formatString: #,0
+		lineageTag: e2aadb68-f0e4-4ccc-bdeb-8d56914c0b9d
+
+	column 'Row ID'
+		dataType: int64
+		isHidden
+		lineageTag: d247dea7-d9fa-46dd-96c7-271ebaf3817a
+		summarizeBy: none
+		sourceColumn: row_id
+
+	column 'Order ID'
+		dataType: string
+		isHidden
+		lineageTag: 7ca94826-6ae5-4c5d-bd26-1bfaa250be50
+		sourceColumn: order_id
+
+	column 'Order Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: a15a5bc2-2d1f-46dd-a945-79cc038659e5
+		sourceColumn: order_date
+
+	column 'Ship Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 5c44880c-b94b-44dc-b389-73e433a810c7
+		sourceColumn: ship_date
+
+	column 'Ship Mode'
+		dataType: string
+		isHidden
+		lineageTag: b3336021-4830-41c0-917b-67ff4ec634c8
+		sourceColumn: ship_mode
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: 550aafe6-4185-4768-b9d2-1c7155b866e3
+		sourceColumn: customer_id
+
+	/// Actual FIXED and INCLUDE grouping key; not Customer ID despite the source teaching captions.
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 46a0db16-9bf7-4fd3-9c1a-0617eeb59c04
+		sourceColumn: customer_name
+
+	column Segment
+		dataType: string
+		lineageTag: ba7884c1-12bb-45aa-bcf2-771071987254
+		sourceColumn: segment
+
+	column Country/Region
+		dataType: string
+		isHidden
+		lineageTag: 8e608bf1-b9c3-4d56-9528-e2f9d7a47915
+		sourceColumn: country_region
+
+	column City
+		dataType: string
+		isHidden
+		lineageTag: 602b9daf-d30c-44dc-8c0e-caa8bd9e18df
+		sourceColumn: city
+
+	column State/Province
+		dataType: string
+		isHidden
+		lineageTag: d8154601-24f6-4498-a4b1-d2336c464600
+		sourceColumn: state_province
+
+	column 'Postal Code'
+		dataType: string
+		isHidden
+		lineageTag: 9ff17420-6b5f-42bf-b187-433f9026c943
+		sourceColumn: postal_code
+
+	column Region
+		dataType: string
+		lineageTag: 243356c3-18da-459e-baf2-ec6ff8416759
+		sourceColumn: region
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 4848bf71-89d7-408f-82db-1c1d06c4900d
+		sourceColumn: product_id
+
+	column Category
+		dataType: string
+		isHidden
+		lineageTag: 99ae4376-cff0-4fad-b709-f3376f024f71
+		sourceColumn: category
+
+	column Sub-Category
+		dataType: string
+		isHidden
+		lineageTag: 1cb05b5b-fe7b-439e-88b8-06a717ac68da
+		sourceColumn: sub_category
+
+	column 'Product Name'
+		dataType: string
+		isHidden
+		lineageTag: 85c7d15d-d8a6-4a6d-9ebf-a9f96cf092e4
+		sourceColumn: product_name
+
+	column Sales
+		dataType: double
+		isHidden
+		lineageTag: 2a9285ee-0c5f-4663-b794-4a6dbe928e9f
+		summarizeBy: none
+		sourceColumn: sales
+
+	column Quantity
+		dataType: int64
+		isHidden
+		lineageTag: 29a2740a-0d88-431c-a867-9b26aa342443
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column Discount
+		dataType: double
+		isHidden
+		lineageTag: 64192f1c-a21f-480b-86c1-370ecca12405
+		summarizeBy: none
+		sourceColumn: discount
+
+	column Profit
+		dataType: double
+		isHidden
+		lineageTag: 27f4caf3-6a2e-44d5-8799-59ac362d204e
+		summarizeBy: none
+		sourceColumn: profit
+
+	/// Full-source MIN(Order Date) grouped by Customer Name.
+	column 'First Purchase Date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: bf55b668-c8fb-4aeb-b68f-83b345da9f90
+		sourceColumn: first_purchase_date
+
+	column 'First Purchase Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: d65d3811-4c09-499c-84cf-049909de6906
+		summarizeBy: none
+		sourceColumn: first_purchase_year
+
+	column 'Days since First Purchase'
+		dataType: int64
+		formatString: 0
+		lineageTag: bb76f56f-fdfe-4441-a45c-fc6be42d02bb
+		summarizeBy: none
+		sourceColumn: days_since_first_purchase
+
+	partition orders = entity
+		mode: directLake
+		source
+			entityName: orders
+			expressionSource: 'DirectLake - LOD One'
+

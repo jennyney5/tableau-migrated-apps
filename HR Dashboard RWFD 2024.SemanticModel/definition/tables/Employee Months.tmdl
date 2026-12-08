@@ -1,0 +1,450 @@
+table 'Employee Months'
+
+	measure 'Selected Year' = SELECTEDVALUE('Selected Year'[Value], 2023)
+		formatString: 0
+
+	measure 'Selected Month' = SELECTEDVALUE('Selected Month'[Value], 12)
+		formatString: 0
+
+	measure Employees = DISTINCTCOUNT('Employee Months'[EmpID])
+		formatString: #,##0
+
+	measure 'Physical Rows' = COUNTROWS('Employee Months')
+		formatString: #,##0
+
+	measure 'New Employees' = IF(COUNTROWS('Employee Months') > 0, COALESCE(CALCULATE(DISTINCTCOUNT('Employee Months'[EmpID]), KEEPFILTERS('Employee Months'[IsNew] = TRUE())), 0))
+		formatString: #,##0
+
+	measure 'Terminated Employees' = IF(COUNTROWS('Employee Months') > 0, COALESCE(CALCULATE(DISTINCTCOUNT('Employee Months'[EmpID]), KEEPFILTERS('Employee Months'[IsTerminated] = TRUE())), 0))
+		formatString: #,##0
+
+	measure 'Hourly Rate' = AVERAGE('Employee Months'[HourlyRate])
+		formatString: $0.0
+
+	measure 'Monthly Rate' = AVERAGE('Employee Months'[MonthlyRate])
+		formatString: $#,##0
+
+	measure 'Monthly Income' = AVERAGE('Employee Months'[MonthlyIncome])
+		formatString: $#,##0
+
+	measure 'Income Sum' = SUM('Employee Months'[MonthlyIncome])
+		formatString: $#,##0
+
+	measure 'Attrition Percent' = DIVIDE(CALCULATE([Employees], KEEPFILTERS('Employee Months'[Attrition] = "Yes")), [Employees])
+		formatString: 0.0%
+
+	measure 'Employees CY' =
+			VAR _year = [Selected Year]
+			RETURN IF(COUNTROWS('Employee Months') > 0, COALESCE(CALCULATE([Employees], KEEPFILTERS('Employee Months'[SnapshotYear] = _year)), 0))
+		formatString: #,##0
+
+	measure 'New CY' =
+			VAR _year = [Selected Year]
+			RETURN IF(COUNTROWS('Employee Months') > 0, COALESCE(CALCULATE([New Employees], KEEPFILTERS('Employee Months'[SnapshotYear] = _year)), 0))
+		formatString: #,##0
+
+	measure 'Terminated CY' =
+			VAR _year = [Selected Year]
+			RETURN IF(COUNTROWS('Employee Months') > 0, COALESCE(CALCULATE([Terminated Employees], KEEPFILTERS('Employee Months'[SnapshotYear] = _year)), 0))
+		formatString: #,##0
+
+	measure 'Salary CY' =
+			VAR _year = [Selected Year]
+			RETURN CALCULATE([Monthly Income], KEEPFILTERS('Employee Months'[SnapshotYear] = _year), KEEPFILTERS('Employee Months'[IsNew] = TRUE()))
+		formatString: $#,##0
+
+	measure 'Employees PY' =
+			VAR _year = [Selected Year] - 1
+			RETURN IF(COUNTROWS('Employee Months') > 0, COALESCE(CALCULATE([Employees], KEEPFILTERS('Employee Months'[SnapshotYear] = _year)), 0))
+		formatString: #,##0
+
+	measure 'New PY' =
+			VAR _year = [Selected Year] - 1
+			RETURN IF(COUNTROWS('Employee Months') > 0, COALESCE(CALCULATE([New Employees], KEEPFILTERS('Employee Months'[SnapshotYear] = _year)), 0))
+		formatString: #,##0
+
+	measure 'Terminated PY' =
+			VAR _year = [Selected Year] - 1
+			RETURN IF(COUNTROWS('Employee Months') > 0, COALESCE(CALCULATE([Terminated Employees], KEEPFILTERS('Employee Months'[SnapshotYear] = _year)), 0))
+		formatString: #,##0
+
+	measure 'Salary PY' =
+			VAR _year = [Selected Year] - 1
+			RETURN CALCULATE([Monthly Income], KEEPFILTERS('Employee Months'[SnapshotYear] = _year), KEEPFILTERS('Employee Months'[IsNew] = TRUE()))
+		formatString: $#,##0
+
+	measure 'Hourly Rate CY' =
+			VAR _year = [Selected Year]
+			RETURN CALCULATE([Hourly Rate], KEEPFILTERS('Employee Months'[SnapshotYear] = _year), KEEPFILTERS('Employee Months'[IsNew] = TRUE()))
+		formatString: $0.0
+
+	measure 'Period Employees' =
+			VAR _year = [Selected Year]
+			VAR _month = [Selected Month]
+			RETURN CALCULATE([Employees], KEEPFILTERS('Employee Months'[SnapshotYear] = _year), KEEPFILTERS('Employee Months'[SnapshotMonth] = _month))
+		formatString: #,##0
+
+	measure 'Period New' =
+			VAR _year = [Selected Year]
+			VAR _month = [Selected Month]
+			RETURN CALCULATE([New Employees], KEEPFILTERS('Employee Months'[SnapshotYear] = _year), KEEPFILTERS('Employee Months'[SnapshotMonth] = _month))
+		formatString: #,##0
+
+	measure 'Period Terminated' =
+			VAR _year = [Selected Year]
+			VAR _month = [Selected Month]
+			RETURN CALCULATE([Terminated Employees], KEEPFILTERS('Employee Months'[SnapshotYear] = _year), KEEPFILTERS('Employee Months'[SnapshotMonth] = _month))
+		formatString: #,##0
+
+	measure 'Period Hourly Rate' =
+			VAR _year = [Selected Year]
+			VAR _month = [Selected Month]
+			RETURN CALCULATE([Hourly Rate], KEEPFILTERS('Employee Months'[SnapshotYear] = _year), KEEPFILTERS('Employee Months'[SnapshotMonth] = _month))
+		formatString: $0.0
+
+	measure 'Period Monthly Rate' =
+			VAR _year = [Selected Year]
+			VAR _month = [Selected Month]
+			RETURN CALCULATE([Monthly Rate], KEEPFILTERS('Employee Months'[SnapshotYear] = _year), KEEPFILTERS('Employee Months'[SnapshotMonth] = _month))
+		formatString: $#,##0
+
+	measure 'Period Monthly Income' =
+			VAR _year = [Selected Year]
+			VAR _month = [Selected Month]
+			RETURN CALCULATE([Monthly Income], KEEPFILTERS('Employee Months'[SnapshotYear] = _year), KEEPFILTERS('Employee Months'[SnapshotMonth] = _month))
+		formatString: $#,##0
+
+	measure 'New Salary' =
+			VAR _year = [Selected Year]
+			VAR _month = [Selected Month]
+			RETURN CALCULATE([Salary CY], KEEPFILTERS('Employee Months'[SnapshotYear] = _year), KEEPFILTERS('Employee Months'[SnapshotMonth] = _month))
+		formatString: $#,##0
+
+	measure 'New Percent' = DIVIDE([New Employees], [Employees])
+		formatString: 0.0%
+
+	measure 'Terminated Percent' = DIVIDE([Terminated Employees], [Employees])
+		formatString: 0.0%
+
+	measure 'Attrition Rate' = DIVIDE([Terminated CY], [Employees CY])
+		formatString: 0.0%
+
+	measure 'Terminated Salary' = CALCULATE([Salary CY], KEEPFILTERS('Employee Months'[IsTerminated] = TRUE()))
+		formatString: $#,##0
+
+	column EmpID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: EmpID
+
+	column Age
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Age
+
+	column AgeGroup
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+	column Attrition
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Attrition
+
+	column BusinessTravel
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: BusinessTravel
+
+	column DailyRate
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: DailyRate
+
+	column Department
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Department
+
+	column DistanceFromHome
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: DistanceFromHome
+
+	column Education
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Education
+
+	column EducationField
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: EducationField
+
+	column EmployeeCount
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: EmployeeCount
+
+	column EmployeeNumber
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+	column EnvironmentSatisfaction
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: EnvironmentSatisfaction
+
+	column Gender
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column HourlyRate
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: HourlyRate
+
+	column JobInvolvement
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: JobInvolvement
+
+	column JobLevel
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: JobLevel
+
+	column JobRole
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: JobRole
+
+	column JobSatisfaction
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: JobSatisfaction
+
+	column MaritalStatus
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+	column MonthlyIncome
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: MonthlyIncome
+
+	column SalarySlab
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: SalarySlab
+
+	column MonthlyRate
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: MonthlyRate
+
+	column NumCompaniesWorked
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: NumCompaniesWorked
+
+	column Over18
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Over18
+
+	column OverTime
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: OverTime
+
+	column PercentSalaryHike
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: PercentSalaryHike
+
+	column PerformanceRating
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: PerformanceRating
+
+	column RelationshipSatisfaction
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: RelationshipSatisfaction
+
+	column StandardHours
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: StandardHours
+
+	column StockOptionLevel
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: StockOptionLevel
+
+	column TotalWorkingYears
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: TotalWorkingYears
+
+	column TrainingTimesLastYear
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: TrainingTimesLastYear
+
+	column WorkLifeBalance
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: WorkLifeBalance
+
+	column YearsAtCompany
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: YearsAtCompany
+
+	column YearsInCurrentRole
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: YearsInCurrentRole
+
+	column YearsSinceLastPromotion
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: YearsSinceLastPromotion
+
+	column YearsWithCurrManager
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: YearsWithCurrManager
+
+	column StartDate
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		sourceColumn: StartDate
+
+	column EndDate
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		sourceColumn: EndDate
+
+	column TerminationReason
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: TerminationReason
+
+	column DATE_Start_Month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		sourceColumn: DATE_Start_Month
+
+	column DATE_End_Month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		sourceColumn: DATE_End_Month
+
+	column SourceRow
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SourceRow
+
+	column IsNew
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: IsNew
+
+	column IsTerminated
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: IsTerminated
+
+	column EmployeeColor
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: EmployeeColor
+
+	column SnapshotYear
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SnapshotYear
+
+	column SnapshotMonth
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SnapshotMonth
+
+	column StartMonth
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: StartMonth
+
+	column EndMonth
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: EndMonth
+
+	partition 'Employee Months' = entity
+		mode: directLake
+		source
+			entityName: employee_months
+			expressionSource: OneLake
+

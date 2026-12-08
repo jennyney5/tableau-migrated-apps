@@ -1,0 +1,204 @@
+/// Original 10194 Tableau 17 physical source rows; unchanged binary doubles retained for forensic traceability.
+table Orders
+	lineageTag: 1a6570a0-49ee-48ee-9ef4-d54f6c1e3c79
+
+	/// Original binary64 Sales sum at current mark grain.
+	measure 'Sales Amount' = SUM('Orders'[Sales])
+		formatString: $#,##0;($#,##0)
+		lineageTag: 31a25342-6a4d-45fb-8df9-70c94bdc1894
+
+	measure 'Source Rows' = COUNTROWS('Orders')
+		formatString: #,##0
+		lineageTag: 4f61efc7-b169-4981-a85a-f125a0744b0a
+
+	/// Saved source parameter; original dashboard exposes no parameter control.
+	measure 'Band Width' = 0.25
+		formatString: 0.00
+		lineageTag: 34b12d83-a766-43f7-89e6-01a115b34285
+
+	/// Unweighted WINDOW_AVG of all nonempty split-week mark sums in selected calendar year.
+	measure 'Year Average' = VAR _marks = CALCULATETABLE(SUMMARIZE('Orders', 'Calendar'[Year], 'Calendar'[Quarter], 'Calendar'[Month], 'Calendar'[Week Start]), REMOVEFILTERS('Calendar'[Quarter]), REMOVEFILTERS('Calendar'[Month]), REMOVEFILTERS('Calendar'[Week Start])) RETURN AVERAGEX(_marks, [Sales Amount])
+		formatString: $#,##0;($#,##0)
+		lineageTag: 2fbe431d-3a2c-4fbe-8544-2089b5f81720
+
+	/// Sample WINDOW_STDEV over nonempty split-week marks, denominator n-1.
+	measure 'Year Deviation' = VAR _marks = CALCULATETABLE(SUMMARIZE('Orders', 'Calendar'[Year], 'Calendar'[Quarter], 'Calendar'[Month], 'Calendar'[Week Start]), REMOVEFILTERS('Calendar'[Quarter]), REMOVEFILTERS('Calendar'[Month]), REMOVEFILTERS('Calendar'[Week Start])) RETURN IF(COUNTROWS(_marks) > 1, STDEVX.S(_marks, [Sales Amount]))
+		formatString: $#,##0;($#,##0)
+		lineageTag: 677e44be-e274-4736-8c74-5aa7c11a607d
+
+	measure 'Quarter Average' = VAR _marks = CALCULATETABLE(SUMMARIZE('Orders', 'Calendar'[Year], 'Calendar'[Quarter], 'Calendar'[Month], 'Calendar'[Week Start]), REMOVEFILTERS('Calendar'[Month]), REMOVEFILTERS('Calendar'[Week Start])) RETURN AVERAGEX(_marks, [Sales Amount])
+		formatString: $#,##0;($#,##0)
+		lineageTag: c7529392-6341-44c9-8003-36d483821fae
+
+	measure 'Quarter Deviation' = VAR _marks = CALCULATETABLE(SUMMARIZE('Orders', 'Calendar'[Year], 'Calendar'[Quarter], 'Calendar'[Month], 'Calendar'[Week Start]), REMOVEFILTERS('Calendar'[Month]), REMOVEFILTERS('Calendar'[Week Start])) RETURN IF(COUNTROWS(_marks) > 1, STDEVX.S(_marks, [Sales Amount]))
+		formatString: $#,##0;($#,##0)
+		lineageTag: fd5e1d51-8a7c-4410-b8aa-6de197d40ea5
+
+	measure 'Month Average' = VAR _marks = CALCULATETABLE(SUMMARIZE('Orders', 'Calendar'[Year], 'Calendar'[Quarter], 'Calendar'[Month], 'Calendar'[Week Start]), REMOVEFILTERS('Calendar'[Week Start])) RETURN AVERAGEX(_marks, [Sales Amount])
+		formatString: $#,##0;($#,##0)
+		lineageTag: fcde5f7e-61c8-4ec9-933d-ca31e2e0fc16
+
+	measure 'Month Deviation' = VAR _marks = CALCULATETABLE(SUMMARIZE('Orders', 'Calendar'[Year], 'Calendar'[Quarter], 'Calendar'[Month], 'Calendar'[Week Start]), REMOVEFILTERS('Calendar'[Week Start])) RETURN IF(COUNTROWS(_marks) > 1, STDEVX.S(_marks, [Sales Amount]))
+		formatString: $#,##0;($#,##0)
+		lineageTag: 7764f2fc-eaf1-435c-995d-6403f2fb6067
+
+	measure 'Year Lower' = [Year Average] - [Band Width] * [Year Deviation]
+		formatString: $#,##0;($#,##0)
+		lineageTag: bc8a44f0-e4d4-434a-869d-8d3807b9a14f
+
+	measure 'Year Upper' = [Year Average] + [Band Width] * [Year Deviation]
+		formatString: $#,##0;($#,##0)
+		lineageTag: 691490c8-9e1e-4d51-9d2a-721ff400716e
+
+	measure 'Quarter Lower' = [Quarter Average] - [Band Width] * [Quarter Deviation]
+		formatString: $#,##0;($#,##0)
+		lineageTag: cf123023-1fed-4a80-ae4b-08bbf14a10f4
+
+	measure 'Quarter Upper' = [Quarter Average] + [Band Width] * [Quarter Deviation]
+		formatString: $#,##0;($#,##0)
+		lineageTag: 30ef0c97-1d26-4a15-a77b-eb7f2b0e7e63
+
+	measure 'Month Lower' = [Month Average] - [Band Width] * [Month Deviation]
+		formatString: $#,##0;($#,##0)
+		lineageTag: 39cdf2d2-ffc2-48bd-94e9-0b0cbbf316bf
+
+	measure 'Month Upper' = [Month Average] + [Band Width] * [Month Deviation]
+		formatString: $#,##0;($#,##0)
+		lineageTag: 81ceec9b-f37f-4625-9c32-a236f9123b49
+
+	measure 'Year Color' = IF([Sales Amount] > [Year Upper], "Higher", IF([Sales Amount] < [Year Lower], "Lower", "Other"))
+		formatString: @
+		lineageTag: 672ee62b-a8cf-4cd4-9373-e514c21f9131
+
+	measure 'Quarter Color' = IF([Sales Amount] > [Quarter Upper], "Higher", IF([Sales Amount] < [Quarter Lower], "Lower", "Other"))
+		formatString: @
+		lineageTag: f2637ffa-f84a-4ad5-ad8c-c091b6218237
+
+	measure 'Month Color' = IF([Sales Amount] > [Month Upper], "Higher", IF([Sales Amount] < [Month Lower], "Lower", "Other"))
+		formatString: @
+		lineageTag: ea2b429f-14b9-4b92-b419-9ca3edc76d6e
+
+	column 'Row ID'
+		dataType: int64
+		isHidden
+		lineageTag: 53ea57a9-674f-4b1e-8faa-78d26c69483b
+		summarizeBy: none
+		sourceColumn: row_id
+
+	column 'Order ID'
+		dataType: string
+		isHidden
+		lineageTag: 3b11ddf3-0a45-4855-9f6f-efda7b30ee80
+		sourceColumn: order_id
+
+	column 'Order Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 133babb4-28ca-4ec7-9be9-ae5bc5dba745
+		sourceColumn: order_date
+
+	column 'Ship Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: d7682b78-1f9c-4b6b-b309-1c245d772c32
+		sourceColumn: ship_date
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: abf7d193-7e65-4746-b4fd-50c0f2a2f082
+		sourceColumn: ship_mode
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: da065ca5-2002-43ee-a6e4-ae8cae0a93ab
+		sourceColumn: customer_id
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: b0ee1ad2-2aad-433e-8f86-c4b028454fd3
+		sourceColumn: customer_name
+
+	column Segment
+		dataType: string
+		lineageTag: 3c1f793b-a036-46ad-80cb-a465cd7fe7cf
+		sourceColumn: segment
+
+	column Country/Region
+		dataType: string
+		lineageTag: edb42e6e-ec53-47da-94c7-63fb439b82f0
+		sourceColumn: country_region
+
+	column City
+		dataType: string
+		lineageTag: a356dba7-5b91-47e6-ac0f-4e258e7c26c0
+		sourceColumn: city
+
+	column State/Province
+		dataType: string
+		lineageTag: 42cecfc6-662a-4570-9d54-59e6b5b3e0ab
+		sourceColumn: state_province
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: a8b80f99-0d39-43f9-831c-fd2a2c31fc1d
+		sourceColumn: postal_code
+
+	column Region
+		dataType: string
+		lineageTag: 665348db-10f3-488c-b9a3-bf575d05e82a
+		sourceColumn: region
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 663e33b0-82fa-4003-a6f4-4c0e33945aa6
+		sourceColumn: product_id
+
+	column Category
+		dataType: string
+		lineageTag: eca81ced-ef0f-4311-af72-ebbf01ddecd4
+		sourceColumn: category
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 79ee7ed1-41b8-48bc-aded-9b603cef1d01
+		sourceColumn: sub_category
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 92f3e6bb-c8f8-42f0-b8bc-d0598461c2ac
+		sourceColumn: product_name
+
+	column Sales
+		dataType: double
+		isHidden
+		lineageTag: f8685ee9-e013-4231-b908-9f1344645b8d
+		sourceColumn: sales
+
+	column Quantity
+		dataType: int64
+		isHidden
+		lineageTag: 5d018c96-7978-4448-8afa-f1c927ca4d70
+		sourceColumn: quantity
+
+	column Discount
+		dataType: double
+		isHidden
+		lineageTag: 6f2fa7ad-06d5-4433-b8d6-53968db46688
+		sourceColumn: discount
+
+	column Profit
+		dataType: double
+		isHidden
+		lineageTag: 3d00d656-b431-46c5-9b84-69c084a13075
+		sourceColumn: profit
+
+	partition Orders = entity
+		mode: directLake
+		source
+			entityName: orders
+			expressionSource: 'DirectLake - Window Comparisons'
+

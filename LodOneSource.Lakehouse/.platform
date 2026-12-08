@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "LodOneSource",
+    "description": "Immutable Mastering Tableau 8 LOD source, preserving original doubles and Customer Name semantics."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "086e432f-c241-b1b3-405d-4f9cf0c23bb5"
+  }
+}

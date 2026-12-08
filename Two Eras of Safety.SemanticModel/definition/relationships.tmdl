@@ -1,0 +1,24 @@
+relationship Relationship0
+	fromColumn: Incidents.Date
+	toColumn: Calendar.Date
+
+relationship Relationship1
+	fromColumn: Incidents.'Airport Key'
+	toColumn: Airport.Airport
+
+relationship Relationship2
+	fromColumn: Incidents.'Species Key'
+	toColumn: Species.Species
+
+relationship Relationship3
+	fromColumn: 'Radial Marks'.Month
+	toColumn: Calendar.Date
+
+relationship Relationship4
+	fromColumn: 'Radial Marks'.'Airport Key'
+	toColumn: Airport.Airport
+
+relationship Relationship5
+	fromColumn: 'Animation Marks'.'Phase Key'
+	toColumn: 'Animation Phase'.Phase
+

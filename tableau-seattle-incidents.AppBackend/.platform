@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "tableau-seattle-incidents"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3063dba8-23f4-89d6-4c43-efbcbe177c8e"
+  }
+}

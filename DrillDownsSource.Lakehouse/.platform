@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "DrillDownsSource",
+    "description": "Isolated immutable Tableau Drill-Downs source tables; source scaffold rows and exact binary64 retained."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "516b694b-3007-a82a-46ce-6948b984eb5d"
+  }
+}

@@ -1,0 +1,8 @@
+/// Approved isolated Crunchbase lakehouse; no stored forecast values.
+expression 'Crunchbase Lake' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/0d050f93-474b-4f82-a86d-64eb9ea2ecc8/cf7c7b2f-a99a-403c-90d7-1a19f771b662", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 426d090d-4856-4a16-8c68-5956c948265f
+

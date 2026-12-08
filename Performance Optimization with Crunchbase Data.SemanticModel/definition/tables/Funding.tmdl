@@ -1,0 +1,150 @@
+/// One row per retained inner-joined Tableau extract row; duplicate business IDs and source nulls are intentional. Original full typed records remain in the lakehouse.
+table Funding
+	lineageTag: a1746625-5bd6-4af7-938e-60c92053c84d
+
+	/// Sum of original retained binary64 raised amounts; all-null groups remain blank.
+	measure 'Total Funding' = SUM('Funding'[Raised Amount Raw])
+		formatString: $#,##0
+		lineageTag: caa82ba5-d2d5-4669-8b03-dcd2bdf17bf5
+
+	/// Sum of source participants, not distinct investors.
+	measure 'Total Participants' = SUM('Funding'[Participants Raw])
+		formatString: #,##0
+		lineageTag: 5d922c86-8266-4c41-a010-3fa313d1e7d5
+
+	/// Retained physical row count, including intentional duplicate business IDs.
+	measure 'Source Rows' = COUNTROWS('Funding')
+		formatString: #,##0
+		lineageTag: 1d59ee75-4d4c-4524-8038-79573d8a2af4
+
+	/// Source networking-list scope: filter individual amounts inclusively before aggregating by startup name; retain all source categories.
+	measure 'Startup Funding' = CALCULATE([Total Funding], KEEPFILTERS('Funding'[Raised Amount Raw] >= 25000), KEEPFILTERS('Funding'[Raised Amount Raw] <= 110750000), KEEPFILTERS(TREATAS({"San Fransisco", "SF", "SF Bay"}, 'Regions'[Region])))
+		formatString: $#,##0
+		lineageTag: c19b1372-d64c-49a3-924f-2c4ed35df4a3
+
+	/// Distinct source startup names within the networking worksheet's row filters.
+	measure 'Startup Count' = CALCULATE(DISTINCTCOUNT('Funding'[Startup Name]), KEEPFILTERS('Funding'[Raised Amount Raw] >= 25000), KEEPFILTERS('Funding'[Raised Amount Raw] <= 110750000), KEEPFILTERS(TREATAS({"San Fransisco", "SF", "SF Bay"}, 'Regions'[Region])))
+		formatString: #,##0
+		lineageTag: 3a34748c-1fdd-42dd-a279-cdc350c844b5
+
+	/// Require all 16 captured annual training values; held-out 2013 never enters training.
+	measure 'Forecast Training Years' = VAR _training = ADDCOLUMNS(GENERATESERIES(1997, 2012), "_raised", VAR _year = [Value] RETURN CALCULATE([Total Funding], REMOVEFILTERS('Calendar'), TREATAS({_year}, 'Calendar'[Year]))) RETURN COUNTROWS(FILTER(_training, NOT ISBLANK([_raised])))
+		formatString: 0
+		isHidden
+		lineageTag: c0c7ea9e-198c-4ad6-8245-baa295d09216
+
+	/// Inferred data-only initialization: arithmetic mean of first four training years. Not asserted as a general Tableau initialization algorithm.
+	measure 'Forecast Initial Level' = VAR _firstFour = ADDCOLUMNS(GENERATESERIES(1997, 2000), "_raised", VAR _year = [Value] RETURN CALCULATE([Total Funding], REMOVEFILTERS('Calendar'), TREATAS({_year}, 'Calendar'[Year]))) RETURN IF([Forecast Training Years] <> 16, ERROR("Captured forecast requires all 1997-2012 training years; source/model revalidation required."), AVERAGEX(_firstFour, [_raised]))
+		formatString: $#,##0.000000
+		isHidden
+		lineageTag: ab9517b9-5ce8-4aa6-8dae-69b7e1d599b6
+
+	/// Fixed additive trend initialized from the fact-derived training endpoints; captured beta=0.
+	measure 'Forecast Trend' = VAR _first = CALCULATE([Total Funding], REMOVEFILTERS('Calendar'), 'Calendar'[Year] = 1997) VAR _last = CALCULATE([Total Funding], REMOVEFILTERS('Calendar'), 'Calendar'[Year] = 2012) RETURN IF([Forecast Training Years] <> 16, ERROR("Captured forecast training domain changed; source/model revalidation required."), (_last - _first) / 15)
+		formatString: $#,##0.000000
+		isHidden
+		lineageTag: 4e4bd1e3-a4c2-4f26-9e9a-5ccdcbfec10e
+
+	/// Closed-form Holt final level with captured alpha=0.5 and beta=0. Recomputed only from actual annual fact totals.
+	measure 'Forecast Final Level' = VAR _initial = [Forecast Initial Level] VAR _trend = [Forecast Trend] VAR _training = ADDCOLUMNS(GENERATESERIES(1997, 2012), "_raised", VAR _year = [Value] RETURN CALCULATE([Total Funding], REMOVEFILTERS('Calendar'), TREATAS({_year}, 'Calendar'[Year]))) RETURN POWER(0.5, 16) * _initial + _trend * (1 - POWER(0.5, 16)) + SUMX(_training, [_raised] * POWER(0.5, 2013 - [Value]))
+		formatString: $#,##0.000000
+		isHidden
+		lineageTag: c0dd3c49-82cf-426c-8404-09adde3cb61e
+
+	/// Root mean squared one-step training error over all 16 observations; no degrees-of-freedom substitution.
+	measure 'Forecast RMSE' = VAR _initial = [Forecast Initial Level] VAR _trend = [Forecast Trend] VAR _training = ADDCOLUMNS(GENERATESERIES(1997, 2012), "_raised", VAR _year = [Value] RETURN CALCULATE([Total Funding], REMOVEFILTERS('Calendar'), TREATAS({_year}, 'Calendar'[Year]))) VAR _mse = AVERAGEX(_training, VAR _year = [Value] VAR _priorCount = _year - 1997 VAR _priorLevel = POWER(0.5, _priorCount) * _initial + _trend * (1 - POWER(0.5, _priorCount)) + SUMX(FILTER(_training, [Value] < _year), [_raised] * POWER(0.5, _year - [Value])) VAR _error = [_raised] - (_priorLevel + _trend) RETURN _error * _error) RETURN SQRT(_mse)
+		formatString: $#,##0
+		isHidden
+		lineageTag: 71e80bd8-08c3-40bd-9e41-530e8a58ee6d
+
+	/// Mean absolute one-step training error, independently compared with source desktop diagnostics.
+	measure 'Forecast MAE' = VAR _initial = [Forecast Initial Level] VAR _trend = [Forecast Trend] VAR _training = ADDCOLUMNS(GENERATESERIES(1997, 2012), "_raised", VAR _year = [Value] RETURN CALCULATE([Total Funding], REMOVEFILTERS('Calendar'), TREATAS({_year}, 'Calendar'[Year]))) RETURN AVERAGEX(_training, VAR _year = [Value] VAR _priorCount = _year - 1997 VAR _priorLevel = POWER(0.5, _priorCount) * _initial + _trend * (1 - POWER(0.5, _priorCount)) + SUMX(FILTER(_training, [Value] < _year), [_raised] * POWER(0.5, _year - [Value])) RETURN ABS([_raised] - (_priorLevel + _trend)))
+		formatString: $#,##0
+		isHidden
+		lineageTag: b9308303-b87d-4278-8ec7-b12c56875475
+
+	/// Captured-model AIC diagnostic using five-parameter counting; only displayed-resolution source agreement established.
+	measure 'Forecast AIC' = VAR _rmse = [Forecast RMSE] RETURN IF(_rmse > 0, 16 * LN(_rmse * _rmse) + 10, ERROR("AIC is undefined for zero training error."))
+		formatString: 0
+		isHidden
+		lineageTag: 761587bd-a507-4a1f-b2f9-010c0e72ff46
+
+	/// Historical marks from source training years; actual 2013 is intentionally held out by source ignore-last=1.
+	measure 'Timeline Actual' = VAR _year = SELECTEDVALUE('Calendar'[Year]) RETURN IF(_year >= 1997 && _year <= 2012, [Total Funding])
+		formatString: $#,##0
+		lineageTag: 73021a3f-e971-472b-8f0a-86c358618d08
+
+	/// Captured fitted additive Holt model, independently recomputed from Fabric facts for 2013-2015. Not an automatic model-selection/refitting engine.
+	measure 'Forecast Funding' = VAR _year = SELECTEDVALUE('Calendar'[Year]) RETURN IF(_year >= 2013 && _year <= 2015, [Forecast Final Level] + (_year - 2012) * [Forecast Trend])
+		formatString: $#,##0
+		lineageTag: 1f216501-569f-4e1c-8040-eee63b00267d
+
+	/// Lower 95% normal prediction bound of captured source-fitted model; horizon-dependent innovation variance.
+	measure 'Forecast Lower' = VAR _point = [Forecast Funding] VAR _year = SELECTEDVALUE('Calendar'[Year]) RETURN IF(NOT ISBLANK(_point), _point - NORM.S.INV(0.975) * [Forecast RMSE] * SQRT(1 + (_year - 2013) * 0.25))
+		formatString: $#,##0
+		lineageTag: 617a6bf8-d07a-4fdd-b970-4247deaac4d6
+
+	/// Upper 95% normal prediction bound of captured source-fitted model; source quality remains Poor.
+	measure 'Forecast Upper' = VAR _point = [Forecast Funding] VAR _year = SELECTEDVALUE('Calendar'[Year]) RETURN IF(NOT ISBLANK(_point), _point + NORM.S.INV(0.975) * [Forecast RMSE] * SQRT(1 + (_year - 2013) * 0.25))
+		formatString: $#,##0
+		lineageTag: 389a7f54-9a37-4d23-9263-54f368ecd2e3
+
+	column 'Business Id'
+		dataType: string
+		isHidden
+		lineageTag: f7d061cc-7d5d-469f-9a23-e9600c728f3d
+		summarizeBy: none
+		sourceColumn: id
+
+	/// Original startup name; source list groups by name, not business ID.
+	column 'Startup Name'
+		dataType: string
+		lineageTag: dcc80ca3-3189-459e-90b8-3c1594fbff04
+		summarizeBy: none
+		sourceColumn: name
+
+	/// Retained category. Source story mentions eCommerce but executable worksheets do not filter this field.
+	column Category
+		dataType: string
+		lineageTag: 5b59b3d9-4e68-492c-a39a-8cc84afa651c
+		summarizeBy: none
+		sourceColumn: category_code
+
+	column 'Funded Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 5ae46efb-2473-46b0-8889-be579b4791d5
+		summarizeBy: none
+		sourceColumn: funded_at
+
+	/// Original binary64 source amount retained without decimal quantization.
+	column 'Raised Amount Raw'
+		dataType: double
+		isHidden
+		formatString: $#,##0
+		lineageTag: 72d7396a-0fc9-422c-b276-3c086cb1d84c
+		summarizeBy: none
+		sourceColumn: raised_amount_usd
+
+	column 'Participants Raw'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 7aef96e2-f1e3-4133-add3-849585f78dbc
+		summarizeBy: none
+		sourceColumn: participants
+
+	column 'Region Key'
+		dataType: int64
+		isHidden
+		lineageTag: b59b72d3-1cf3-4aa9-b76f-5e70fb6c07bc
+		summarizeBy: none
+		sourceColumn: region_key
+
+	partition Funding = entity
+		mode: directLake
+		source
+			entityName: funding
+			expressionSource: 'Crunchbase Lake'
+

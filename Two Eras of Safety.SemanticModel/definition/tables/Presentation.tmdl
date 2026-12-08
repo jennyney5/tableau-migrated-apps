@@ -1,0 +1,48 @@
+table Presentation
+
+	column 'Slide 1 Header'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: slide_1_header
+
+	column 'Slide 2 Header'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: slide_2_header
+
+	column 'Bar Title'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bar_title
+
+	column 'Arc Title'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: arc_title
+
+	column 'Arcs Subtitle'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: arcs_subtitle
+
+	column 'Histogram Title'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: histogram_title
+
+	column 'Histogram Subtitle'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: histogram_subtitle
+
+	column Url
+		dataType: string
+		summarizeBy: none
+		sourceColumn: url
+
+	partition Presentation = entity
+		mode: directLake
+		source
+			entityName: presentation
+			expressionSource: OneLake
+

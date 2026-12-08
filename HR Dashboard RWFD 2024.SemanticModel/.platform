@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "HR Dashboard RWFD 2024",
+    "description": "Original employee-month Tableau grain and worksheet-specific calculations; validation ledger maintained separately."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cf674bb4-e232-b5ca-41bf-f28931f83ebe"
+  }
+}

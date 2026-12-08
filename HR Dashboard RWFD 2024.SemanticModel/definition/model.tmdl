@@ -1,0 +1,13 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+ref table 'Employee Months'
+ref table Calendar
+ref table 'Selected Year'
+ref table 'Selected Month'
+ref table 'Satisfaction Parameter'
+ref table 'Comparison Parameter'
+ref table 'Salary Parameter'
+

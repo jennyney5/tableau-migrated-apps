@@ -1,0 +1,13 @@
+table Airport
+
+	column Airport
+		dataType: string
+		summarizeBy: none
+		sourceColumn: airport
+
+	partition Airport = entity
+		mode: directLake
+		source
+			entityName: airports
+			expressionSource: OneLake
+

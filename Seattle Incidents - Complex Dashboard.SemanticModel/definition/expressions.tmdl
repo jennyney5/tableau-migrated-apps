@@ -1,0 +1,8 @@
+/// Isolated approved SeattleSource lakehouse; schema-free tables, original binary doubles retained.
+expression 'Seattle OneLake' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/0d050f93-474b-4f82-a86d-64eb9ea2ecc8/86ad9351-0b43-400e-ac74-138b2af5f51f", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: c4af1c35-6812-4d5b-86c4-53095744e7dc
+

@@ -1,0 +1,15 @@
+/// Disconnected original Tableau parameter domain: YTD, QTD, MTD. Saved default is YTD.
+table 'Date View'
+	lineageTag: 106cb988-c652-40b7-827b-c1e4d764bf27
+
+	column Period
+		dataType: string
+		lineageTag: 9da9ad95-2a31-4c41-ad87-d616f9e9dbd7
+		sourceColumn: period
+
+	partition 'Date View' = entity
+		mode: directLake
+		source
+			entityName: date_view
+			expressionSource: 'KPI OneLake'
+

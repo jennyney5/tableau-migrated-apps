@@ -1,0 +1,13 @@
+table 'Selected Month'
+
+	column Value
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition 'Selected Month' = entity
+		mode: directLake
+		source
+			entityName: selected_month
+			expressionSource: OneLake
+

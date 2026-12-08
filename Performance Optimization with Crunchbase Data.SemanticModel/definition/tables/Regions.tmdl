@@ -1,0 +1,49 @@
+/// Native Hyper SQL case-insensitive region groups, including the 30 unplotted groups. Coordinates are approved Tableau-generated reference values at exported precision.
+table Regions
+	lineageTag: e62a184b-de1d-41e3-9417-df63c4131a9d
+
+	column 'Region Key'
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: bd51eb56-a5f0-4241-911f-b6cda3e7e548
+		summarizeBy: none
+		sourceColumn: region_key
+
+	/// Region grouping label from native source SQL.
+	column Region
+		dataType: string
+		lineageTag: a39fff18-118d-43d8-8684-c83b3e698d78
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: region
+
+	/// Generated Tableau latitude from the approved API geographic reference.
+	column Latitude
+		dataType: double
+		lineageTag: 4b4852b6-0716-49c3-94f9-5948cf87bec3
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	/// Generated Tableau longitude from the approved API geographic reference.
+	column Longitude
+		dataType: double
+		lineageTag: 740f19e5-0a53-46cb-aeb4-561a50f3bd9e
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	/// True exactly for the 309 source map regions with exported generated coordinates.
+	column Plotted
+		dataType: boolean
+		lineageTag: 61d55c5f-c334-49cb-8aec-6277138dd50b
+		summarizeBy: none
+		sourceColumn: plotted
+
+	partition Regions = entity
+		mode: directLake
+		source
+			entityName: regions
+			expressionSource: 'Crunchbase Lake'
+

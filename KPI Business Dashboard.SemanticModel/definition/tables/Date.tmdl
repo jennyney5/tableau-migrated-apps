@@ -1,0 +1,66 @@
+/// Contiguous calendar for the source snapshot. Weeks start Sunday, matching the source default; weekday display order is Monday through Sunday.
+table Date
+	lineageTag: 353cce23-80f8-4b4e-a3a7-054b31e5000e
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 419d00d0-3912-42dc-967e-7eaf9f421ee5
+		sourceColumn: date
+
+	column Year
+		dataType: int64
+		lineageTag: 9cdfdcb5-0552-4b65-b9c4-e333d4994a1c
+		summarizeBy: none
+		sourceColumn: year
+
+	column Quarter
+		dataType: int64
+		lineageTag: a9d36347-95b2-411e-9713-82ca25e99631
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column Month
+		dataType: int64
+		lineageTag: 54974aee-8eee-493e-931b-6d487e48ca7f
+		summarizeBy: none
+		sourceColumn: month
+
+	column Day
+		dataType: int64
+		lineageTag: 644ef28d-399f-43db-9e02-dc741aa29902
+		summarizeBy: none
+		sourceColumn: day
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 8f53df06-c7f0-49fa-b9ff-6acec54fc8ce
+		sourceColumn: month_name
+		sortByColumn: Month
+
+	column Weekday
+		dataType: int64
+		lineageTag: 01846302-e081-4d61-8816-0dcda846da2d
+		summarizeBy: none
+		sourceColumn: weekday
+
+	column 'Weekday Name'
+		dataType: string
+		lineageTag: 391e16a3-1de9-4716-a236-161877ea038e
+		sourceColumn: weekday_name
+		sortByColumn: Weekday
+
+	column Week
+		dataType: int64
+		lineageTag: 2bf2c80e-c0dc-40d4-9a02-cdfbe0171a62
+		summarizeBy: none
+		sourceColumn: week
+
+	partition Date = entity
+		mode: directLake
+		source
+			entityName: calendar
+			expressionSource: 'KPI OneLake'
+

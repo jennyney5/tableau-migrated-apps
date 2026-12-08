@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "kpi-rayfin-rebuilt"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e9007d6a-ab5f-864f-44c1-8ae808dbb2cd"
+  }
+}

@@ -1,0 +1,40 @@
+/// Generated contiguous calendar for the original clearance-date years 2010 through 2015. Dates are source local calendar days, with no timezone conversion.
+table Calendar
+	lineageTag: 1d774442-282a-4add-a285-9bc3e8660b28
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 0d591cdd-6e39-4502-a92c-95c114cd7f98
+		summarizeBy: none
+		sourceColumn: date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: f2c89450-b04d-4a3a-a667-bb1ff0d940b6
+		summarizeBy: none
+		sourceColumn: year
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: ec09b6c5-81c1-43f5-a914-7b1fe46bce5f
+		summarizeBy: none
+		sourceColumn: month
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 0426f8b4-18bf-464f-b576-47e8d893aa6d
+		summarizeBy: none
+		sourceColumn: day
+
+	partition Calendar = entity
+		mode: directLake
+		source
+			entityName: calendar
+			expressionSource: 'Seattle OneLake'
+

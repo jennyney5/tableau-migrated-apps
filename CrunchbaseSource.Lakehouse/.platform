@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "CrunchbaseSource",
+    "description": "Original retained Crunchbase facts and approved generated-coordinate reference. No stored forecast outputs."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f771b662-1a19-90d7-403c-a99acf7c7b2f"
+  }
+}

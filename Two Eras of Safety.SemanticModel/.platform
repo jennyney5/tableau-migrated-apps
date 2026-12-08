@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Two Eras of Safety",
+    "description": "Reviewed source snapshot; Layer 1 species records preserved. Tableau parity and browser acceptance tracked separately."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fd0023a1-533a-bc4b-40e6-15231a9b17a2"
+  }
+}

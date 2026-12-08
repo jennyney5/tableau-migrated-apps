@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "WindowComparisonsSource",
+    "description": "Immutable original Tableau 17 facts and calendar for window comparisons."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9df9225d-4c0e-96e7-4524-fad2aef5d58a"
+  }
+}

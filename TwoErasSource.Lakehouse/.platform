@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "TwoErasSource"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b08dfb2b-c58c-b408-42b1-035d0da4a973"
+  }
+}

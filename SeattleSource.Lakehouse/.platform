@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "SeattleSource",
+    "description": "Original Seattle Tableau snapshot; all incident rows, nulls and binary64 coordinates retained."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2af5f51f-138b-ac74-400e-0b4386ad9351"
+  }
+}

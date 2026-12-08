@@ -1,0 +1,4 @@
+/// Source-faithful Superstore and social drill-down showcase; independent Tableau worksheet and interaction acceptance tracked separately.
+database
+	compatibilityLevel: 1702
+

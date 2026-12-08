@@ -1,0 +1,8 @@
+/// Approved isolated DrillDownsSource lakehouse; schema-less entity partitions retain source types.
+expression 'Direct Lake - Drill-Downs' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/0d050f93-474b-4f82-a86d-64eb9ea2ecc8/b984eb5d-6948-46ce-a82a-3007516b694b", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 35445ca4-51c5-46df-9996-c332b5c703e5
+

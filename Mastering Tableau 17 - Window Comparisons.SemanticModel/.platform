@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Mastering Tableau 17 - Window Comparisons"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "41ec180e-a32f-98fc-4141-a27027dba36a"
+  }
+}

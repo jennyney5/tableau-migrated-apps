@@ -1,0 +1,18 @@
+table Species
+
+	column Species
+		dataType: string
+		summarizeBy: none
+		sourceColumn: species
+
+	column Risk
+		dataType: string
+		summarizeBy: none
+		sourceColumn: risk
+
+	partition Species = entity
+		mode: directLake
+		source
+			entityName: species
+			expressionSource: OneLake
+

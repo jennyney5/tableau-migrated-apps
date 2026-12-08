@@ -1,0 +1,40 @@
+/// Contiguous daily source-date dimension, extended through the captured 2015 forecast horizon.
+table Calendar
+	lineageTag: ab54ca51-4342-47e7-94e6-85a8baac1669
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: c1d22420-99c0-4161-9850-9098a76e624c
+		summarizeBy: none
+		sourceColumn: date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: dbfddf9e-7199-4f43-9e65-2dbe654885de
+		summarizeBy: none
+		sourceColumn: year
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ef30957-d9dc-4ca5-abf4-e9c7ed93a4bd
+		summarizeBy: none
+		sourceColumn: month
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: fffcd387-2185-4284-bb5b-c3385f88f57c
+		summarizeBy: none
+		sourceColumn: day
+
+	partition Calendar = entity
+		mode: directLake
+		source
+			entityName: calendar
+			expressionSource: 'Crunchbase Lake'
+

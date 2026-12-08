@@ -1,0 +1,45 @@
+table 'Radial Marks'
+
+	column 'Airport Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: airport
+
+	column Month
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'Month Label'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: a3_month_year
+
+	column Layer
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: layer
+
+	column Radius
+		dataType: double
+		summarizeBy: none
+		sourceColumn: radius
+
+	column Angle
+		dataType: double
+		summarizeBy: none
+		sourceColumn: angle
+
+	column Era
+		dataType: string
+		summarizeBy: none
+		sourceColumn: prepost09
+
+	partition 'Radial Marks' = entity
+		mode: directLake
+		source
+			entityName: raw_layers
+			expressionSource: OneLake
+

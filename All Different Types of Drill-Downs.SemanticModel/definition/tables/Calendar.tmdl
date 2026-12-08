@@ -1,0 +1,48 @@
+/// Generated 2020-2023 order-date calendar. WeekStart is Sunday, independently confirmed against Tableau Superstore exports; not the social datasource's Monday convention.
+table Calendar
+	lineageTag: 2f5ed479-39f8-4038-862d-1bb0ca34c372
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isUnique
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: cdc241f8-4ec1-424c-8d4b-20683b60ee4e
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0eb886a3-8f64-4c79-a20e-086e5850efd2
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 18b3b555-8af2-4b5f-bf66-275f192d2675
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: a425e7c6-bafb-473a-8a71-36196454a6e9
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 2e069d1b-6fe7-4152-b59d-41b2cbabab7e
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+	partition Calendar = entity
+		mode: directLake
+		source
+			entityName: calendar
+			expressionSource: 'Direct Lake - Drill-Downs'
+

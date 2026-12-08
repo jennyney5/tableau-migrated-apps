@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "HRSource",
+    "description": "Original 22,500 employee-month Tableau HR snapshot; isolated accuracy-first migration."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2b7f4cc1-1585-8cf4-4fa4-b89890b6df25"
+  }
+}
